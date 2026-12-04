@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="heritage">
+<html lang="en" data-theme="herbal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,6 +13,7 @@
          THEME SETTINGS
          Switch themes with the data-theme attribute on <html>:
            data-theme="heritage"  warm sandstone, maroon & gold
+           data-theme="herbal"    curry-leaf green & turmeric on cream (Ayurveda)
            data-theme="calm"      sage green & warm white
            data-theme="rose"      deep rose & cream
            data-theme="professional"  navy & amber
@@ -827,10 +828,6 @@
 
       .outcome-item:last-child .outcome-step {
         color: var(--accent-color);
-      }
-
-      .outcome-item:last-child .outcome-step::before {
-        content: "The finish line";
       }
 
       @media (max-width: 768px) {
@@ -2027,10 +2024,6 @@
         font-size: 1.25rem;
       }
 
-      .method-block .outcome-item:last-child .outcome-step::before {
-        content: "Step " counter(outcome, decimal-leading-zero) " · The finish line";
-      }
-
       /* ===== Teacher: photo + credentials left, stats + story right (top-aligned) ===== */
       .instructor-section .section-header { margin-bottom: 36px; }
 
@@ -2238,6 +2231,74 @@
         --deep-highlight: #ffd27a;
         --band-ivory: #fffcf6;
       }
+
+      /* ---- Herbal: curry-leaf green & turmeric (Ayurveda) ----
+         Declared with html[...] so it wins over the shared :root band tokens above. */
+      html[data-theme="herbal"] {
+        /* Base */
+        --bg-color: #f8f6ec;
+        --bg-top-wash: linear-gradient(180deg, #e9ead0 0%, #f8f6ec 520px);
+        --surface: #ffffff;
+        --surface-soft: #f4f5e8;
+        --panel: rgba(255, 255, 255, 0.78);
+        --placeholder: #e5e8d2;
+
+        /* Text */
+        --text-color: #22281a;
+        --text-muted: #525843;
+        --label: #6f5410;
+
+        /* Accents */
+        --accent-color: #4a6a2a;
+        --accent-dark: #3b5621;
+        --accent-2: #b8861b;
+        --on-accent: #ffffff;
+        --highlight-text: #46652a;
+        --highlight: #f3dc9a;
+        --tint: #eff1dd;
+        --shadow-rgb: 74, 106, 42;
+
+        /* Lines */
+        --border: #e3e3cb;
+        --border-strong: #d0d19f;
+        --track: #d7d8ad;
+
+        /* Urgency bars */
+        --bar-highlight: #ffd27a;
+        --bar-highlight-hover: #ffc552;
+        --bar-button-text: #2b3a14;
+        --live: #ff4d4d;
+
+        /* Background layer: small leaf pattern, kept clear of the text */
+        --bg-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg transform='rotate(-38 34 34)' fill='none' stroke='%235a6f2a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M34 15 C46 23 46 41 34 54 C22 41 22 23 34 15 Z'/%3E%3Cpath d='M34 20 V51'/%3E%3Cpath d='M34 29 L39 25 M34 37 L40 32 M34 45 L39 41 M34 29 L29 25 M34 37 L28 32 M34 45 L29 41'/%3E%3C/g%3E%3Cg fill='%23b8861b'%3E%3Ccircle cx='0' cy='0' r='1.8'/%3E%3Ccircle cx='68' cy='0' r='1.8'/%3E%3Ccircle cx='0' cy='68' r='1.8'/%3E%3Ccircle cx='68' cy='68' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+        --bg-pattern-size: 68px 68px;
+        --bg-pattern-opacity: 0.18;
+        --bg-pattern-mask: radial-gradient(ellipse 72% 68% at 50% 45%, transparent 48%, #000 88%);
+
+        /* Shape & motion (same as Heritage) */
+        --radius-btn: 8px;
+        --radius-chip: 10px;
+        --radius-card: 12px;
+        --radius-tile: 12px;
+        --radius-panel: 14px;
+        --radius-panel-lg: 16px;
+        --tile-hover: rotate(-6deg) scale(1.08);
+        --pillar-hover: translateX(8px);
+
+        /* Type */
+        --heading-weight: 800;
+
+        /* Persona motif: a single leaf */
+        --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 C18 7 18 15 12 21 C6 15 6 7 12 3 Z'/%3E%3Cpath d='M12 6 V19'/%3E%3C/svg%3E");
+
+        /* Section bands */
+        --band-soft: linear-gradient(180deg, #ecedd5 0%, #f2f2e2 100%);
+        --band-deep: radial-gradient(ellipse 70% 120% at 50% 0%, #5b7a34 0%, #445e25 60%, #36491c 100%);
+        --on-deep: #f8f4e2;
+        --deep-highlight: #ffd27a;
+        --band-ivory: #fffdf6;
+      }
+
 
       .band {
         position: relative;
@@ -2677,7 +2738,7 @@
         color: var(--accent-2);
       }
 
-            .teacher-name-text {
+      .teacher-name-text {
         display: block;
         font-family: "Fraunces", Georgia, "Times New Roman", serif;
         font-size: 3.25rem;
@@ -2900,6 +2961,146 @@
         .tz-card.tz-hidden { transform: translateY(32px); }
         .tz-card.tz-animate { transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
       }
+
+      /* Herbal: leaves frame the content in the patterned bands too (centre kept clear) */
+      html[data-theme="herbal"] .band-pattern::after {
+        -webkit-mask-image: radial-gradient(ellipse 68% 75% at 50% 50%, transparent 46%, #000 88%);
+        mask-image: radial-gradient(ellipse 68% 75% at 50% 50%, transparent 46%, #000 88%);
+      }
+
+      /* ===== Trust line under the buttons: secure payment · money-back guarantee =====
+         The button and the line share one block, so the line is exactly as wide as the
+         button: first item on the button's left edge, second on its right edge. */
+      .cta-stack {
+        display: inline-grid;
+        max-width: 100%;
+      }
+
+      .cta-stack > a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .trust-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.005em;
+        color: var(--text-muted);
+      }
+
+      .trust-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      /* Minimum gap around the dot (used when the line is as wide as it can get).
+         Right side slightly smaller to make up for the empty edge built into the icon. */
+      .trust-dot {
+        flex-shrink: 0;
+        width: 3px;
+        height: 3px;
+        margin: 0 10px 0 12px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.55;
+      }
+
+      .trust-icon {
+        width: 1.05em;
+        height: 1.05em;
+        flex-shrink: 0;
+        color: var(--accent-color);
+      }
+
+      @media (max-width: 768px) {
+        .trust-line { font-size: 0.78125rem; letter-spacing: 0; }
+        .trust-item { gap: 4px; }
+        .trust-dot { margin: 0 6px 0 8px; }
+      }
+
+      /* Very small phones: stack the two, no dot */
+      @media (max-width: 359px) {
+        .trust-line { flex-direction: column; gap: 4px; }
+        .trust-dot { display: none; }
+      }
+
+      /* ===== Recent-registration pop-up (bottom left, compact) =====
+         MOCKUP: cycles through sample names set in REGISTRATION_FEED in the script.
+         Never covers the hero button: on small screens it waits until there is room. */
+      .reg-toast {
+        position: fixed;
+        left: 16px;
+        bottom: var(--toast-bottom, 16px);
+        z-index: 9998;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 300px;
+        padding: 9px 14px 9px 9px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-panel);
+        box-shadow: 0 2px 4px rgba(var(--shadow-rgb), 0.06), 0 10px 26px rgba(var(--shadow-rgb), 0.14);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), bottom 0.3s ease;
+      }
+
+      .reg-toast.is-shown {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reg-toast-avatar {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        font-family: "Fraunces", Georgia, "Times New Roman", serif;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--on-accent);
+        background: var(--accent-color);
+        box-shadow: 0 0 0 2px var(--tint);
+      }
+
+      .reg-toast-body { min-width: 0; line-height: 1.3; }
+
+      .reg-toast-line {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+      }
+
+      .reg-toast-name {
+        font-weight: 700;
+        color: var(--text-color);
+      }
+
+      .reg-toast-time {
+        margin-top: 1px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--label);
+      }
+
+      @media (max-width: 768px) {
+        .reg-toast { left: 12px; max-width: 280px; }
+        .reg-toast-line { font-size: 0.8125rem; }
+        .reg-toast-time { font-size: 0.6875rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reg-toast, .reg-toast.is-shown { transform: none; transition: opacity 0.3s ease; }
+      }
     </style>
   </head>
   <body>
@@ -2935,9 +3136,9 @@
           </h1>
 
           <p class="hero-subtitle">
-            Bloating, constipation, burning sensations, poor sleep, lethargy,
-            sleepiness, constant tiredness, body pain, palpitations, anxiety,
-            racing thoughts, irritability: they’re not random. Learn what your
+            Chronic tiredness, disturbed sleep, 3 AM wakeups, brain fog,
+            acidity, constipation, back and neck pain, racing thoughts: they’re
+            not random. Learn what your
             body’s signals mean through Ayurveda, and how to act on them.
           </p>
 
@@ -2967,12 +3168,16 @@
 
           <!-- CTA Button -->
           <div class="hero-cta-section">
-            <a href="https://google.com" target="_blank" rel="noopener" class="hero-cta-button" data-checkout>
-              Reserve My Seat for <span data-config="price">₹49</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <div class="hero-cta-subtext">
-              🔒 Secure payment • Instant confirmation • Limited seats
+            <div class="cta-stack">
+              <a href="https://google.com" target="_blank" rel="noopener" class="hero-cta-button" data-checkout>
+                Reserve My Seat for <span data-config="price">₹49</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <div class="hero-cta-subtext trust-line">
+                <span class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 10.5V7.8a4.4 4.4 0 0 1 8.8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4.6" y="10" width="14.8" height="11.2" rx="2.6" fill="currentColor"/><circle cx="12" cy="15.4" r="1.7" fill="#fff"/></svg>Secure payment</span>
+                <span class="trust-dot" aria-hidden="true"></span>
+                <span class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 4.2 5.3v6.1c0 4.8 3.3 8.8 7.8 10.4 4.5-1.6 7.8-5.6 7.8-10.4V5.3z" fill="currentColor"/><path d="M8.4 12.1l2.5 2.5 4.8-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>100% money-back guarantee</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2981,7 +3186,7 @@
       <!-- ===== Sound Familiar ===== -->
       <section class="pain-section band band-soft">
         <div class="section-header">
-          <h2 class="section-title">Any of these sound familiar?</h2>
+          <h2 class="section-title">Does this sound familiar?</h2>
         </div>
 
         <div class="pain-panel">
@@ -2989,19 +3194,19 @@
             <p class="pain-cell-text">You sleep fine for weeks, then start <strong class="pain-key">waking at 3 am</strong> and can’t fall back asleep.</p>
           </div>
           <div class="pain-cell">
-            <p class="pain-cell-text">Your skin <strong class="pain-key">breaks out for no reason</strong>, even when you haven’t changed a thing.</p>
+            <p class="pain-cell-text">You walk into a room and forget why. <strong class="pain-key">Brain fog hits</strong> even after a full night’s sleep.</p>
           </div>
           <div class="pain-cell">
-            <p class="pain-cell-text">You wake up tired with a headache, <strong class="pain-key">crash by 3 pm</strong>, but you’re alert at midnight.</p>
+            <p class="pain-cell-text">You wake up tired, <strong class="pain-key">crash by 3 pm</strong>, but you’re alert at midnight.</p>
           </div>
           <div class="pain-cell">
-            <p class="pain-cell-text">You reach for an <strong class="pain-key">antacid after dinner</strong> and you wake up with a coated tongue.</p>
+            <p class="pain-cell-text">You reach for an antacid after dinner, and <strong class="pain-key">the acidity is back by morning</strong>.</p>
           </div>
           <div class="pain-cell">
-            <p class="pain-cell-text">The same food suits you one day and leaves you <strong class="pain-key">bloated the next</strong>.</p>
+            <p class="pain-cell-text">You eat well and drink enough water, yet you’re <strong class="pain-key">still constipated for days</strong>.</p>
           </div>
           <div class="pain-cell">
-            <p class="pain-cell-text">One month your period comes early, the next it’s late, and <strong class="pain-key">nobody can tell you why</strong>.</p>
+            <p class="pain-cell-text">Your body is exhausted, but the moment you lie down to sleep, <strong class="pain-key">your mind starts racing</strong>.</p>
           </div>
         </div>
       </section>
@@ -3031,7 +3236,7 @@
             <div class="outcome-body">
               <span class="outcome-step"></span>
               <h3 class="outcome-title">Knowing your nature</h3>
-              <p class="outcome-desc">Find your <em>prakriti</em>, the balance you were born with, and why the diet that works for your friend leaves you bloated.</p>
+              <p class="outcome-desc">Find your <em>prakriti</em>, the balance you were born with, and why the same food suits your friend but upsets your digestion.</p>
             </div>
           </div>
 
@@ -3040,7 +3245,7 @@
             <div class="outcome-body">
               <span class="outcome-step"></span>
               <h3 class="outcome-title">Reading your body today</h3>
-              <p class="outcome-desc">Learning the body’s native language, the <em>gunas</em>, and what signals like a coated tongue or gas after meals are really telling you.</p>
+              <p class="outcome-desc">Learning the body’s native language, the <em>gunas</em>, and what signals like dry skin or lips, constipation, sticky stools, acidity, heaviness or tiredness are really telling you.</p>
             </div>
           </div>
 
@@ -3092,7 +3297,7 @@
             <div class="teacher-story">
               <p>For years, I lived with <strong>acne, a skin allergy and chronic back pain</strong>, while friends with worse habits stayed perfectly fine. I kept asking, <strong>“Why me?”</strong></p>
               <p>That question became my life’s work. I completed my <strong>masters in Yoga</strong>, trained in clinical Ayurveda under <strong>Dr. Arun Sharma and Dr. Harish Gopal</strong> (BAMS, MS Ayu), and over 7 years I’ve taught everywhere from 45-person classes at Cult.fit (across <strong>35 centres</strong> in Bangalore) to one-to-one therapy.</p>
-              <p>I’m not immune to imbalance, but I always know why it’s happening and what to do about it. That’s what I want to give you.</p>
+              <p>I’m not immune to imbalance, but I always know what’s happening and what to do about it. That’s what I want to give you.</p>
               <p class="teacher-signoff">- Sudharsan, <span class="teacher-signoff-role">Founder, Sudharsan Yoga</span></p>
             </div>
           </div>
@@ -3271,13 +3476,19 @@
             </div>
           </div>
 
-          <a href="https://google.com" target="_blank" rel="noopener" class="final-cta-button" data-checkout>
-            Reserve My Seat for <span data-config="price">₹49</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="cta-stack">
 
-          <div class="final-cta-price">
-            Only <span data-config="seatsTotal">150</span> seats · 🔒 Secure payment · Instant confirmation
+            <a href="https://google.com" target="_blank" rel="noopener" class="final-cta-button" data-checkout>
+              Reserve My Seat for <span data-config="price">₹49</span>
+              <span aria-hidden="true">→</span>
+            </a>
+  
+            <div class="final-cta-price trust-line">
+              <span class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 10.5V7.8a4.4 4.4 0 0 1 8.8 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="4.6" y="10" width="14.8" height="11.2" rx="2.6" fill="currentColor"/><circle cx="12" cy="15.4" r="1.7" fill="#fff"/></svg>Secure payment</span>
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span class="trust-item"><svg class="trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 4.2 5.3v6.1c0 4.8 3.3 8.8 7.8 10.4 4.5-1.6 7.8-5.6 7.8-10.4V5.3z" fill="currentColor"/><path d="M8.4 12.1l2.5 2.5 4.8-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>100% money-back guarantee</span>
+            </div>
+
           </div>
         </div>
       </section>
@@ -3303,6 +3514,15 @@
             </a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Recent-registration pop-up (filled in by script) -->
+    <div class="reg-toast" id="regToast" aria-hidden="true">
+      <span class="reg-toast-avatar"></span>
+      <div class="reg-toast-body">
+        <div class="reg-toast-line"><span class="reg-toast-name"></span> registered for the webinar</div>
+        <div class="reg-toast-time"></div>
       </div>
     </div>
 
@@ -3435,6 +3655,81 @@
           }
         });
       });
+
+      /* =========================================================
+         RECENT-REGISTRATION POP-UP
+         SAMPLE DATA: replace with real registrations from the backend.
+         Only the first name is shown on the card.
+         ========================================================= */
+      var REGISTRATION_FEED = [
+        { name: "Madhu Sudhan",        time: "4 min ago" },
+        { name: "Hemant Chowdhury",    time: "9 min ago" },
+        { name: "Priya Raghavan",      time: "15 min ago" },
+        { name: "Arjun Nair",          time: "22 min ago" },
+        { name: "Kavitha Subramanian", time: "31 min ago" },
+        { name: "Sneha Kulkarni",      time: "38 min ago" },
+        { name: "Rahul Verma",         time: "46 min ago" },
+        { name: "Deepa Krishnan",      time: "53 min ago" },
+        { name: "Vikram Reddy",        time: "1 hr ago" },
+        { name: "Ananya Iyer",         time: "1 hr 10 min ago" }
+      ];
+      var TOAST_SETTINGS = {
+        firstDelay: 2000,  // ms after page load before the first card
+        visibleFor: 5000,  // ms each card stays on screen
+        pause: 5000        // ms with nothing showing before the next card
+      };
+
+      (function () {
+        var toast = document.getElementById("regToast");
+        if (!toast || !REGISTRATION_FEED.length) return;
+        var avatar = toast.querySelector(".reg-toast-avatar");
+        var nameEl = toast.querySelector(".reg-toast-name");
+        var timeEl = toast.querySelector(".reg-toast-time");
+        var sticky = document.getElementById("stickyBar");
+        var i = 0;
+
+        var heroCta = document.querySelector(".hero-cta-section .cta-stack");
+
+        // Never cover the hero button or the line under it.
+        // Desktop: the corner is always clear, so cards show from the start.
+        // Phones: a card waits until it would not overlap the hero button.
+        function coversHeroButton() {
+          if (!heroCta) return false;
+          var c = heroCta.getBoundingClientRect();
+          var t = toast.getBoundingClientRect();
+          var lift = toast.classList.contains("is-shown") ? 0 : 12; // undo the slide-in offset
+          var top = t.top - lift, bottom = t.bottom - lift;
+          var pad = 8;
+          return top < c.bottom + pad && bottom > c.top - pad && t.left < c.right && t.right > c.left;
+        }
+
+        function place() {
+          var gap = window.innerWidth <= 768 ? 10 : 16;
+          var bottom = sticky && sticky.classList.contains("visible") ? sticky.offsetHeight + gap : 16;
+          toast.style.setProperty("--toast-bottom", bottom + "px");
+          if (toast.classList.contains("is-shown") && coversHeroButton()) toast.classList.remove("is-shown");
+        }
+
+        function cycle() {
+          var item = REGISTRATION_FEED[i];
+          var first = item.name.trim().split(/\s+/)[0];
+          avatar.textContent = first.charAt(0).toUpperCase();
+          nameEl.textContent = first;
+          timeEl.textContent = item.time;
+          place();
+          if (coversHeroButton()) { setTimeout(cycle, 500); return; } // try again shortly, same person
+          i = (i + 1) % REGISTRATION_FEED.length;
+          toast.classList.add("is-shown");
+          setTimeout(function () {
+            toast.classList.remove("is-shown");
+            setTimeout(cycle, TOAST_SETTINGS.pause);
+          }, TOAST_SETTINGS.visibleFor);
+        }
+
+        window.addEventListener("scroll", place, { passive: true });
+        window.addEventListener("resize", place);
+        setTimeout(cycle, TOAST_SETTINGS.firstDelay);
+      })();
     </script>
   </body>
 </html>
